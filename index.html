@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#0b0e14" />
+<title>Calculadora de Juros</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app">
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <h1>Calculadora de Juros</h1>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">
+      <svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="7.5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="16.5" cy="12" r="1.4" fill="currentColor"/></svg>
+    </button>
+  </header>
+
+  <!-- Menu dropdown -->
+  <div class="menu-backdrop" id="menuBackdrop" hidden></div>
+  <div class="menu" id="menu" hidden>
+    <button class="menu-item premium" data-action="premium">
+      <div><strong>Torne-se Premium!</strong><span>Remova anúncios e desbloqueie temas.</span></div>
+      <svg viewBox="0 0 24 24" class="ic"><path d="M12 3l1.8 4.8L18.6 9l-4.8 1.8L12 15l-1.8-4.2L5.4 9l4.8-1.2z" fill="currentColor"/><path d="M18 14l.9 2.4L21 17l-2.1.6L18 20l-.9-2.4L15 17l2.1-.6z" fill="currentColor"/></svg>
+    </button>
+    <button class="menu-item" data-action="save"><span>Salvar cálculo</span><svg viewBox="0 0 24 24" class="ic"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9zM12 18v-6m0 6l-2.5-2.5M12 18l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="menu-item" data-action="load"><span>Carregar cálculo</span><svg viewBox="0 0 24 24" class="ic"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9zM12 8v6m0-6l-2.5 2.5M12 8l2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="menu-item" data-action="pdf"><span>Exportar para PDF</span><svg viewBox="0 0 24 24" class="ic"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 16v-4M11.5 16v-4M15 16v-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <button class="menu-item" data-action="review"><span>Nos deixe uma avaliação</span><svg viewBox="0 0 24 24" class="ic"><path d="M20 12a8 8 0 01-11.5 7.2L4 20l.8-4.5A8 8 0 1120 12z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+    <button class="menu-item" data-action="settings"><span>Configurações</span><svg viewBox="0 0 24 24" class="ic"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+
+  <main class="content">
+    <!-- Segmented control + trash -->
+    <div class="mode-row">
+      <div class="segmented" id="modeSeg">
+        <button class="seg active" data-mode="basico">Básico</button>
+        <button class="seg" data-mode="avancado">Avançado</button>
+      </div>
+      <button class="trash-btn" id="resetBtn" aria-label="Limpar">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 7h16M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M6 7l1 13a1 1 0 001 1h8a1 1 0 001-1l1-13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <!-- INPUTS -->
+    <section class="inputs">
+      <!-- Valor inicial (full width) -->
+      <div class="field big" data-tip="valorInicial">
+        <label>Valor inicial</label>
+        <input type="text" inputmode="numeric" id="valorInicial" class="cur" value="R$ 10.000,00" />
+        <button class="info" data-info="valorInicial">i</button>
+      </div>
+
+      <div class="grid2">
+        <div class="field" data-tip="taxa">
+          <label>Taxa de juros</label>
+          <input type="text" inputmode="decimal" id="taxa" class="pct" value="8" />
+          <button class="info" data-info="taxa">i</button>
+        </div>
+        <div class="field select">
+          <label>A taxa de juros é</label>
+          <select id="taxaUnidade">
+            <option value="anual">Anual</option>
+            <option value="mensal">Mensal</option>
+            <option value="diario">Diário</option>
+            <option value="trimestral">Trimestral</option>
+            <option value="semanal">Semanal</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="field" data-tip="duracao">
+          <label>Duração</label>
+          <input type="text" inputmode="numeric" id="duracao" value="20" />
+          <button class="info" data-info="duracao">i</button>
+        </div>
+        <div class="field select">
+          <label>A duração é em</label>
+          <select id="duracaoUnidade">
+            <option value="anos">Ano(s)</option>
+            <option value="meses">Mês(es)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Advanced-only: year type + compounding -->
+      <div class="adv-only">
+        <div class="field select" data-tip="tipoAno">
+          <label>Tipo de ano</label>
+          <select id="tipoAno">
+            <option value="360">Anos com 360 dias</option>
+            <option value="365">Anos com 365 dias</option>
+          </select>
+          <button class="info" data-info="tipoAno">i</button>
+        </div>
+        <div class="field select" data-tip="capitalizacao">
+          <label>Frequência de capitalização</label>
+          <select id="capitalizacao">
+            <option value="12">Mensal (12 vezes por ano)</option>
+            <option value="365">Diária (365 vezes por ano)</option>
+            <option value="52">Semanal (52 vezes por ano)</option>
+            <option value="4">Trimestral (4 vezes por ano)</option>
+            <option value="2">Semestral (2 vezes por ano)</option>
+            <option value="1">Anual (1 vez por ano)</option>
+          </select>
+          <button class="info" data-info="capitalizacao">i</button>
+        </div>
+        <p class="note">*Juros são pagos no mesmo cronograma da frequência de capitalização.</p>
+      </div>
+
+      <!-- Basic-only: single monthly deposit -->
+      <div class="basic-only">
+        <div class="grid2">
+          <div class="field" data-tip="deposito">
+            <label>Depósito mensal</label>
+            <input type="text" inputmode="numeric" id="depositoMensal" class="cur" value="R$ 0,00" />
+            <button class="info" data-info="deposito">i</button>
+          </div>
+          <div class="field select">
+            <label>Depósitos são feitos no</label>
+            <select id="depositoTiming">
+              <option value="inicio">Início do mês</option>
+              <option value="fim">Fim do mês</option>
+            </select>
+          </div>
+        </div>
+        <p class="note">*Os cálculos do modo básico assumem meses de 30 dias e uma frequência de composição mensal.</p>
+      </div>
+
+      <!-- Advanced-only: multiple deposits & withdrawals -->
+      <div class="adv-only">
+        <div class="list-header">
+          <h2>Depósitos</h2>
+          <button class="add-btn" id="addDeposito" aria-label="Adicionar depósito">+</button>
+        </div>
+        <div id="depositosList" class="flows"></div>
+
+        <div class="list-header">
+          <h2>Saques</h2>
+          <button class="add-btn" id="addSaque" aria-label="Adicionar saque">+</button>
+        </div>
+        <div id="saquesList" class="flows"></div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- RESULTS -->
+    <section>
+      <h2 class="section-title">Resultados</h2>
+      <div class="result-card">
+        <div class="saldo-label">Saldo final:</div>
+        <div class="saldo-final" id="saldoFinal">R$ 0,00</div>
+        <div class="result-grid" id="resultGrid">
+          <div class="ritem"><span>Total investido:</span><strong id="totalInvestido">R$ 0,00</strong></div>
+          <div class="ritem"><span>Juros totais recebidos:</span><strong id="jurosTotais">R$ 0,00</strong></div>
+          <div class="ritem"><span>Total de depósitos:</span><strong id="totalDepositos">R$ 0,00</strong></div>
+          <div class="ritem adv-only-inline" id="saquesItem" hidden><span>Total de saques:</span><strong id="totalSaques">R$ 0,00</strong></div>
+          <div class="ritem"><span>Taxa anual efetiva:</span><strong id="taxaEfetiva">0,000%</strong></div>
+        </div>
+        <p class="disclaimer">*Isso são apenas simulações. Não baseie seus investimentos e economias de uma vida em um aplicativo de um cara qualquer na internet.</p>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- CHART -->
+    <section>
+      <div class="section-head">
+        <h2 class="section-title">Evolução</h2>
+        <button class="grouping" id="groupToggleChart"><span>Por ano</span>
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M4 12h11M4 17h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="legend">
+        <span class="lg"><i class="sw blue"></i>Saldo</span>
+        <span class="lg"><i class="sw white"></i>Total investido</span>
+      </div>
+      <div class="chart-wrap">
+        <div class="y-title">Dinheiro</div>
+        <div id="chart" class="chart"></div>
+      </div>
+      <div class="x-title">Tempo</div>
+      <p class="tap-hint" id="tapHint">Toque no gráfico para mais informações</p>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- BREAKDOWN -->
+    <section>
+      <div class="section-head">
+        <h2 class="section-title">Detalhamento</h2>
+        <button class="grouping" id="groupToggleTable"><span>Por ano</span>
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M4 12h11M4 17h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div id="breakdown" class="breakdown"></div>
+    </section>
+
+    <footer class="foot">Feito para o joão paulo • replica da Calculadora de Juros</footer>
+  </main>
+</div>
+
+<!-- Tooltip popover -->
+<div class="tip-backdrop" id="tipBackdrop" hidden></div>
+<div class="tip-pop" id="tipPop" hidden><p id="tipText"></p><button id="tipClose">Entendi</button></div>
+
+<!-- Toast -->
+<div class="toast" id="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
